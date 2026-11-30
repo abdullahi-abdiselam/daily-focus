@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily Focus</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Daily Focus</h1>
+      <p>Pick a few tasks, then work through them one timed session at a time.</p>
+    </div>
+    <button class="ghost" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
+  </header>
+
+  <section class="card timer" aria-labelledby="t-h">
+    <h2 id="t-h">Focus session</h2>
+    <div class="lens" role="group" aria-label="Session length">
+      <button type="button" data-min="15" aria-pressed="false">15 min</button>
+      <button type="button" data-min="25" aria-pressed="true">25 min</button>
+      <button type="button" data-min="45" aria-pressed="false">45 min</button>
+    </div>
+    <div class="ring" id="ring">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="track" cx="60" cy="60" r="52"></circle>
+        <circle class="bar" id="bar" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="0"></circle>
+      </svg>
+      <div class="time"><span id="clock" role="timer" aria-live="off">25:00</span><small id="state">Ready</small></div>
+    </div>
+    <div class="row">
+      <button class="primary" id="start" type="button">Start session</button>
+      <button id="reset" type="button">Reset</button>
+    </div>
+    <p class="count" id="sessions" style="margin-top:16px">Sessions finished today: 0</p>
+  </section>
+
+  <section class="card" aria-labelledby="k-h">
+    <h2 id="k-h">Today’s tasks</h2>
+    <form id="form">
+      <label class="sr" for="task">Task</label>
+      <input type="text" id="task" placeholder="What needs doing?" maxlength="120" required autocomplete="off">
+      <label class="sr" for="prio">Priority</label>
+      <select id="prio">
+        <option value="high">High</option>
+        <option value="medium" selected>Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <button class="primary" type="submit">Add task</button>
+    </form>
+    <div class="progress" aria-hidden="true"><i id="pbar"></i></div>
+    <p class="count" id="count"></p>
+    <ul id="list"></ul>
+    <div class="row" style="margin-top:14px;justify-content:flex-end">
+      <button class="ghost" id="clear" type="button">Clear finished</button>
+    </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
